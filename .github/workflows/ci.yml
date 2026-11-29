@@ -56,7 +56,7 @@ jobs:
           overwrite-settings: false
 
       - name: Restore Gradle caches and provision wrapper
-        uses: buildish-tooling/buildish-mammoth-cache/actions/github/gradle@58121eb0898017c586607be7eddf521bb3edfbfc # v0.8.0
+        uses: buildish-tooling/buildish-mammoth-cache/actions/github/gradle@8758a99a06b084baa85620510280595c4cfa4f1a # v0.8.1
         with:
           job-mode: distributed-worker
           cache-partitions: ${{ env.MAMMOTH_CACHE_PARTITIONS }}
@@ -92,7 +92,7 @@ jobs:
           overwrite-settings: false
 
       - name: Restore Gradle caches and provision wrapper
-        uses: buildish-tooling/buildish-mammoth-cache/actions/github/gradle@58121eb0898017c586607be7eddf521bb3edfbfc # v0.8.0
+        uses: buildish-tooling/buildish-mammoth-cache/actions/github/gradle@8758a99a06b084baa85620510280595c4cfa4f1a # v0.8.1
         with:
           job-mode: distributed-worker
           cache-partitions: ${{ env.MAMMOTH_CACHE_PARTITIONS }}
@@ -141,7 +141,7 @@ jobs:
           overwrite-settings: false
 
       - name: Aggregate worker caches and publish the next generation
-        uses: buildish-tooling/buildish-mammoth-cache/actions/github/gradle@58121eb0898017c586607be7eddf521bb3edfbfc # v0.8.0
+        uses: buildish-tooling/buildish-mammoth-cache/actions/github/gradle@8758a99a06b084baa85620510280595c4cfa4f1a # v0.8.1
         with:
           job-mode: distributed-aggregator
           dependent-jobs: check, windows-check
