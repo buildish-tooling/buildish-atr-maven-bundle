@@ -18,8 +18,16 @@ limitations under the License.
 
 ## Supported Versions
 
-Buildish has not published a release yet. Security reports affecting the current
-development branches are welcome.
+Only the latest final Maven Bundles for Gradle release is supported; earlier
+releases, release lines and release candidates receive no backported fixes.
+Before 1.0, a fix may require upgrading to a new minor version that includes
+breaking changes. The project-wide support and disclosure policy is on the
+Buildish [Security page](https://buildish.org/community/security/).
+
+Security reports affecting published Maven Bundles for Gradle releases or
+current development branches are welcome, including reports against older
+releases. Include the affected release tag, such as `vX.Y.Z`, or the exact Git
+revision so maintainers can check whether the latest release is affected.
 
 ## Reporting a Vulnerability
 
