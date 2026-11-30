@@ -145,6 +145,7 @@ jobs:
         with:
           job-mode: distributed-aggregator
           dependent-jobs: check, windows-check
+          github-needs: ${{ toJSON(needs) }}
           cache-partitions: ${{ env.MAMMOTH_CACHE_PARTITIONS }}
           wrapper-properties-files: gradle/wrapper/gradle-wrapper.properties
 
