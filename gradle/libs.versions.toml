@@ -35,6 +35,6 @@ checkstyle = { module = "com.puppycrawl.tools:checkstyle", version.ref = "checks
 
 [plugins]
 idea-ext = { id = "org.jetbrains.gradle.plugin.idea-ext", version = "1.4.1" }
-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version = "2.4.21" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version = "2.5.0" }
 plugin-publish = { id = "com.gradle.plugin-publish", version = "2.2.1" }
 stutter = { id = "org.ajoberstar.stutter", version = "2.0.2" }
