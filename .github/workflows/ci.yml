@@ -214,22 +214,3 @@ jobs:
           "$RELEASE_PYTHON" -m pip --isolated install --only-binary=:all: \
             --index-url https://pypi.org/simple --cache-dir "$RUNNER_TEMP/pip-cache" 'pytest==9.2.0'
           "$RELEASE_PYTHON" -B -m pytest tests -q
-
-  publish-site:
-    name: Publish aggregate site
-    needs: required_checks
-    # Requires BUILDISH_SITE_PUBLISH_TOKEN with Actions write access to the
-    # buildish-tooling/buildish repository.
-    if: >-
-      always() &&
-      !cancelled() &&
-      needs.required_checks.result == 'success' &&
-      github.event_name == 'push' &&
-      github.ref == 'refs/heads/main'
-    runs-on: ubuntu-26.04
-    permissions: {}
-    steps:
-      - name: Dispatch aggregate site publishing
-        env:
-          GH_TOKEN: ${{ secrets.BUILDISH_SITE_PUBLISH_TOKEN }}
-        run: gh workflow run site-publish.yml --repo buildish-tooling/buildish --ref main
