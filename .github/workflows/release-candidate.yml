@@ -98,6 +98,7 @@ jobs:
     - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
       with:
         distribution: temurin
+        verify-signature: true
         java-version: |-
           17
           21
@@ -155,6 +156,7 @@ jobs:
     - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
       with:
         distribution: temurin
+        verify-signature: true
         java-version: |-
           17
           21
@@ -201,6 +203,7 @@ jobs:
     - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
       with:
         distribution: temurin
+        verify-signature: true
         java-version: |-
           17
           21
