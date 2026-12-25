@@ -49,6 +49,7 @@ jobs:
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
+          verify-signature: true
           # The last version is the build JVM; Stutter selects both consumer JVMs.
           java-version: |
             17
@@ -88,6 +89,7 @@ jobs:
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
+          verify-signature: true
           java-version: '25'
           overwrite-settings: false
 
@@ -137,6 +139,7 @@ jobs:
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
+          verify-signature: true
           java-version: '21'
           overwrite-settings: false
 
