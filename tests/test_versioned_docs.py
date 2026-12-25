@@ -259,20 +259,16 @@ class VersionedDocsScriptsTest(unittest.TestCase):
         run(source, "import", "--version", "0.1.2", "--version", "0.1.3")
         commit(worktree)
         (worktree / "README.md").write_text("Keep this\n")
-        trigger = worktree / ".github/workflows/publish-site.yml"
-        trigger.parent.mkdir(parents=True)
-        template = (
-            Path(__file__).resolve().parents[1]
-            / "tools/versioned-docs/publish-site.yml"
-        ).read_text()
-        trigger.write_text(template)
+        workflow = worktree / ".github/workflows/example.yml"
+        workflow.parent.mkdir(parents=True)
+        workflow.write_text("name: Keep this\n")
         run(source, "import", "--full-rebuild", success=False)
         commit(worktree)
         run(source, "import", "--full-rebuild", "--version", "0.1.3")
         self.assertTrue((worktree / "0.1.2").is_dir())
         self.assertTrue((worktree / "0.1.3/_index.md").is_file())
         self.assertEqual((worktree / "README.md").read_text(), "Keep this\n")
-        self.assertEqual(trigger.read_text(), template)
+        self.assertEqual(workflow.read_text(), "name: Keep this\n")
 
     def test_curated_metadata_survives_incremental_and_full_rebuild(self) -> None:
         source = self.source

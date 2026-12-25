@@ -153,25 +153,9 @@ commits, local remotes, process-local identities and an in-process GitHub API
 stand-in. A manual post-release update is
 sufficient. Commit/push and website deployment remain separately authorized actions.
 
-## Aggregate site trigger on the docs branch
+## Aggregate site publication
 
-`publish-site.yml` beside this guide is the component-owned template for
-`docs/releases/.github/workflows/publish-site.yml` on `versioned-docs`. It follows
-Mammoth Cache's docs-branch trigger: a non-deletion push to this repository's
-`versioned-docs` dispatches `site-publish.yml` on `buildish-tooling/buildish` main.
-It does not import docs, create package releases, or grant its default token any
-permissions. It requires `BUILDISH_SITE_PUBLISH_TOKEN` with Actions write access
-to the aggregate repository, available to the docs-branch workflow.
-
-The local workflow has been prepared without committing, pushing or dispatching.
-For future initial branch creation, copy the template before the separately
-authorized docs-branch commit:
-
-```sh
-mkdir -p docs/releases/.github/workflows
-cp tools/versioned-docs/publish-site.yml docs/releases/.github/workflows/publish-site.yml
-```
-
-Review the workflow and inventory together. A later authorized push will trigger
-the aggregate site build; token availability and aggregate branch acquisition
-remain deployment prerequisites. Imports/full rebuilds preserve this root workflow.
+The aggregate repository, `buildish-tooling/buildish`, checks this repository's `main`
+and `versioned-docs` branches for new commits every 15 minutes and publishes the site
+when it finds one. A new commit on `main` counts once its required checks succeeded.
+To publish right away, run the "Site source check" workflow there.

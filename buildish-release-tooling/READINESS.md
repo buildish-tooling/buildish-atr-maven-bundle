@@ -149,8 +149,8 @@ workflow has been dispatched by this change.
   names. Values/usability were not inspected; inherited org-secret availability
   returned 403. Separate Central/Portal upload environments are not needed.
 - [x] Independent `versioned-docs` is published at
-  `9b68f3ddbbc8e6400c5e25665c112116565e0d85`, with inventory and site trigger.
-  Aggregate dispatch token availability still needs operator confirmation.
+  `9b68f3ddbbc8e6400c5e25665c112116565e0d85`, with inventory.
+  The aggregate site picks up new commits on that branch with its scheduled check.
 - [x] Actual attempt `44139922783`: public candidate `v0.1.0-rc1`; Central reported
   missing MD5/SHA-1, wrong SHA sidecar format, and unavailable public key. All 14
   SHA digest values match the primary bytes. The old upload step only checked

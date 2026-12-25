@@ -93,20 +93,19 @@ credential through a separately approved action. Do not delete publication state
 Verify existing policy first rather than recreating a working environment.
 
 The initial `versioned-docs` branch is already published. For a new checkout that
-still needs initial publication, first prepare the inventory and site trigger as
-described in the docs maintenance guide. The separately authorized commands are:
+still needs initial publication, first prepare the inventory as described in the
+docs maintenance guide. The separately authorized commands are:
 
 ```sh
-git -C docs/releases add provider-snapshot.json .github/workflows/publish-site.yml
+git -C docs/releases add provider-snapshot.json
 git -C docs/releases commit -m "Initialize ATR Maven Bundle released documentation inventory"
 git -C docs/releases push origin HEAD:refs/heads/versioned-docs
 ```
 
-This publishes only the independent docs branch and will run its aggregate-site
-dispatch trigger. Ensure `BUILDISH_SITE_PUBLISH_TOKEN` is available to that branch
-with Actions write access to `buildish-tooling/buildish`; the workflow grants its
-default token no permissions. It changes no main ancestry or release artifacts. Correct later inventory errors with reviewed forward commits;
-do not force-push or rewrite either history as release recovery.
+This publishes only the independent docs branch. The aggregate site picks up the new
+commit with its next scheduled check. The push changes no main ancestry or release
+artifacts. Correct later inventory errors with reviewed forward commits; do not
+force-push or rewrite either history as release recovery.
 
 For the separately approved signing usability check, use an existing approved wheel
 environment and actual exported secret/public key files. This does not export from

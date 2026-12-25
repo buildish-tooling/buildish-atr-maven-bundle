@@ -180,43 +180,6 @@ def test_accepted_upload_then_failed_validation_fails_the_real_client(tmp_path):
     assert "fixture-token" not in result.stderr
 
 
-def test_docs_branch_trigger_uses_only_the_aggregate_token(tmp_path):
-    template = ROOT / "tools/versioned-docs/publish-site.yml"
-    workflow = yaml.safe_load(template.read_text())
-    trigger = workflow.get("on", workflow.get(True))
-    assert trigger == {"push": {"branches": ["versioned-docs"]}}
-    assert workflow["permissions"] == {}
-    job = workflow["jobs"]["publish-site"]
-    assert (
-        "github.repository == 'buildish-tooling/buildish-atr-maven-bundle'" in job["if"]
-    )
-    assert "github.event.deleted == false" in job["if"]
-    step = job["steps"][0]
-    assert step["env"] == {"GH_TOKEN": "${{ secrets.BUILDISH_SITE_PUBLISH_TOKEN }}"}
-    fake_gh = tmp_path / "gh"
-    fake_gh.write_text('#!/bin/sh\nprintf "%s\\n" "$*" > "$CAPTURE"\n')
-    fake_gh.chmod(0o755)
-    capture = tmp_path / "arguments"
-    env = {
-        **os.environ,
-        "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
-        "CAPTURE": str(capture),
-        "GH_TOKEN": "fixture-only",
-    }
-    subprocess.run(["bash", "-e", "-c", step["run"]], env=env, check=True)
-    assert (
-        capture.read_text().strip()
-        == "workflow run site-publish.yml --repo buildish-tooling/buildish --ref main"
-    )
-    capture.unlink()
-    env["GH_TOKEN"] = ""
-    result = subprocess.run(
-        ["bash", "-e", "-c", step["run"]], env=env, capture_output=True, check=False
-    )
-    assert result.returncode != 0
-    assert not capture.exists()
-
-
 def test_rehearsal_keeps_production_job_graph_and_installed_package_path(tmp_path):
     driver_spec = importlib.util.spec_from_file_location(
         "rehearsal_driver", ROOT / "tests/rehearse_release_workflows.py"
